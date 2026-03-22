@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tony's Barber Shop | Downers Grove, IL</title>
+  <meta name="description" content="Tony's Barber Shop in Downers Grove, IL. Classic men's cuts, beard trims, and shaves. Serving the community for over 61 years. Call (630) 968-6919." />
+  <meta name="keywords" content="barber shop Downers Grove, men's haircut Downers Grove IL, beard trim Downers Grove, Tony's Barber Shop" />
+  <link rel="canonical" href="https://menakhoury.github.io/tonys-barber-shop/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #111010;
+      --charcoal:#1e1c1b;
+      --cream:   #f2ead8;
+      --gold:    #c9a84c;
+      --red:     #9e2a2b;
+      --light:   #e8dfc8;
+      --muted:   #8a8070;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--cream);
+      font-family: 'Crimson Pro', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── Noise texture overlay ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.4;
+    }
+
+    /* ── STRIPE DIVIDER ── */
+    .stripe {
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--red)   0px,
+        var(--red)   20px,
+        var(--cream) 20px,
+        var(--cream) 40px,
+        var(--red)   40px
+      );
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 48px;
+      background: rgba(17,16,16,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-family: 'Crimson Pro', serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--light);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      position: relative;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 40%, rgba(158,42,43,0.10) 0%, transparent 70%),
+        var(--black);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.4);
+      padding: 6px 20px;
+      margin-bottom: 36px;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--cream);
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      margin-top: 28px;
+      font-size: 1.2rem;
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+
+    .hero-divider {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 36px auto;
+      animation: fadeUp 0.8s 0.25s ease both;
+    }
+
+    .hero-detail {
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      animation: fadeUp 0.8s 0.3s ease both;
+    }
+
+    .hero-cta {
+      margin-top: 52px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 0.8s 0.4s ease both;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: var(--cream);
+      padding: 14px 36px;
+      font-family: 'Crimson Pro', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: #b53435; transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--cream);
+      padding: 14px 36px;
+      font-family: 'Crimson Pro', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid rgba(242,234,216,0.35);
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    /* ── SCROLL INDICATOR ── */
+    .scroll-hint {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      animation: fadeUp 1s 0.6s ease both;
+    }
+    .scroll-hint span {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .scroll-arrow {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 1.8s ease-in-out infinite;
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 100px 24px; }
+    .container { max-width: 1000px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--cream);
+      margin-bottom: 20px;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .thin-rule {
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+      margin-bottom: 40px;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--charcoal); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-text p {
+      color: var(--light);
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .stat-block {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+    .stat {
+      border-left: 2px solid var(--gold);
+      padding-left: 24px;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--black); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2px;
+      border: 1px solid rgba(201,168,76,0.15);
+    }
+    .service-card {
+      padding: 40px 36px;
+      border: 1px solid rgba(201,168,76,0.1);
+      background: var(--charcoal);
+      transition: background 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 0;
+      background: var(--red);
+      transition: height 0.3s ease;
+    }
+    .service-card:hover::before { height: 100%; }
+    .service-card:hover { background: #252220; }
+    .service-icon {
+      font-size: 1.6rem;
+      margin-bottom: 16px;
+    }
+    .service-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+    .service-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── REVIEWS ── */
+    #reviews { background: var(--charcoal); }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .review-card {
+      background: var(--black);
+      padding: 32px 28px;
+      border: 1px solid rgba(201,168,76,0.1);
+      position: relative;
+    }
+    .review-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: var(--red);
+      line-height: 0.5;
+      margin-bottom: 16px;
+      opacity: 0.6;
+    }
+    .review-text {
+      font-size: 1rem;
+      color: var(--light);
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+    .review-stars {
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+    .review-author {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── HOURS ── */
+    #hours { background: var(--black); }
+    .hours-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .hours-table { width: 100%; }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+    .hours-day {
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .hours-time { font-size: 1rem; color: var(--cream); }
+    .hours-time.closed { color: var(--red); opacity: 0.6; }
+    .hours-time.open { color: var(--gold); }
+
+    .contact-block { display: flex; flex-direction: column; gap: 28px; }
+    .contact-item { display: flex; flex-direction: column; gap: 4px; }
+    .contact-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .contact-value {
+      font-size: 1.1rem;
+      color: var(--cream);
+    }
+    .contact-value a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .contact-value a:hover { color: var(--gold); }
+
+    /* ── BOOKING ── */
+    #booking {
+      background: var(--red);
+      padding: 80px 24px;
+    }
+    .booking-inner {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .booking-inner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 900;
+      color: var(--cream);
+      margin-bottom: 16px;
+    }
+    .booking-inner p {
+      color: rgba(242,234,216,0.75);
+      margin-bottom: 36px;
+      font-size: 1.05rem;
+    }
+    .booking-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      text-align: left;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(242,234,216,0.7);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(0,0,0,0.25);
+      border: 1px solid rgba(242,234,216,0.25);
+      color: var(--cream);
+      padding: 12px 16px;
+      font-family: 'Crimson Pro', serif;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(242,234,216,0.3); }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--cream);
+    }
+    .form-group select option { background: #3a1010; color: var(--cream); }
+    .btn-submit {
+      background: var(--cream);
+      color: var(--red);
+      padding: 16px 40px;
+      font-family: 'Crimson Pro', serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-submit:hover { background: #e8dfc8; transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--charcoal);
+      padding: 48px 24px;
+      text-align: center;
+      border-top: 1px solid rgba(201,168,76,0.15);
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 12px;
+    }
+    .footer-text {
+      font-size: 0.85rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(1); }
+      50%       { opacity: 1;   transform: scaleY(1.2); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      .about-grid,
+      .hours-layout { grid-template-columns: 1fr; gap: 48px; }
+      .services-grid,
+      .reviews-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Tony's Barber Shop</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#hours">Hours</a></li>
+    <li><a href="#booking">Book</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Est. in Downers Grove · Since 1963</div>
+  <h1>Tony's<br /><em>Barber</em><br />Shop</h1>
+  <p class="hero-sub">Classic cuts. Honest craft. No frills.</p>
+  <div class="hero-divider"></div>
+  <p class="hero-detail">6228 Main St A, Downers Grove, IL · (630) 968-6919</p>
+  <div class="hero-cta">
+    <a href="#booking" class="btn-primary">Request Appointment</a>
+    <a href="tel:6309686919" class="btn-outline">Call Us</a>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<div class="stripe"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="section-label">Our Story</p>
+        <h2 class="section-title">61 Years of <em>Honest</em> Barbering</h2>
+        <div class="thin-rule"></div>
+        <p>Tony's Barber Shop has been a fixture on Main Street in Downers Grove for over six decades. No gimmicks, no apps — just skilled hands and a chair that's welcomed generations of men and boys.</p>
+        <p>Tony and Jim bring decades of experience to every cut. Whether it's your first visit or your hundredth, you'll leave looking sharp and feeling like family.</p>
+        <p style="font-size:0.85rem; color: var(--muted); letter-spacing:0.05em;">💈 Cash only · Call ahead recommended</p>
+      </div>
+      <div class="stat-block">
+        <div class="stat">
+          <div class="stat-num">61</div>
+          <div class="stat-label">Years in Business</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">4.9★</div>
+          <div class="stat-label">Google Rating</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Expert Barbers</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe"></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <p class="section-label">What We Offer</p>
+    <h2 class="section-title">Our <em>Services</em></h2>
+    <div class="thin-rule"></div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">✂️</div>
+        <div class="service-name">Men's Haircut</div>
+        <p class="service-desc">Classic cuts tailored to your style. From traditional tapers to clean fades — done right, every time.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🪒</div>
+        <div class="service-name">Beard Trim</div>
+        <p class="service-desc">Precision shaping and trimming to keep your beard looking crisp and well-maintained.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">💈</div>
+        <div class="service-name">Men's Shave</div>
+        <p class="service-desc">A proper straight-razor shave. The old-school experience you don't find many places anymore.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">👤</div>
+        <div class="service-name">Head Shave</div>
+        <p class="service-desc">Clean, smooth, and close. Let the pros handle it with the attention to detail it deserves.</p>
+      </div>
+    </div>
+    <p style="margin-top: 28px; font-size:0.85rem; color: var(--muted); letter-spacing:0.05em;">Call (630) 968-6919 for current pricing.</p>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <p class="section-label">What People Say</p>
+    <h2 class="section-title">4.9 Stars on <em>Google</em></h2>
+    <div class="thin-rule"></div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <p class="review-text">Great, old-fashioned men's barber shop. Exactly what you want — no waiting around, no nonsense.</p>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-author">Emilio D. · Google</div>
+      </div>
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <p class="review-text">Great job, great cut, great conversation. Jim and Tony are both fine barbers. You can't go wrong.</p>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-author">Verified Customer · Yelp</div>
+      </div>
+      <div class="review-card">
+        <div class="review-quote">"</div>
+        <p class="review-text">Tony truly is "The Barber." Friendly, inviting atmosphere. The environment makes you feel like family.</p>
+        <div class="review-stars">★★★★★</div>
+        <div class="review-author">Verified Customer · Google</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stripe"></div>
+
+<!-- HOURS -->
+<section id="hours">
+  <div class="container">
+    <div class="hours-layout">
+      <div>
+        <p class="section-label">When We're Open</p>
+        <h2 class="section-title"><em>Hours</em> &amp; Location</h2>
+        <div class="thin-rule"></div>
+        <div class="hours-table">
+          <div class="hours-row">
+            <span class="hours-day">Sunday</span>
+            <span class="hours-time closed">Closed</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Monday</span>
+            <span class="hours-time closed">Closed</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Tuesday</span>
+            <span class="hours-time closed">Closed</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Wednesday</span>
+            <span class="hours-time open">9:00 AM – 5:00 PM</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Thursday</span>
+            <span class="hours-time open">9:00 AM – 5:00 PM</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Friday</span>
+            <span class="hours-time open">9:00 AM – 5:00 PM</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-day">Saturday</span>
+            <span class="hours-time open">8:30 AM – 2:30 PM</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-block">
+        <p class="section-label">Get In Touch</p>
+        <div class="contact-item">
+          <span class="contact-label">Phone</span>
+          <span class="contact-value"><a href="tel:6309686919">(630) 968-6919</a></span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Address</span>
+          <span class="contact-value">6228 Main St A<br />Downers Grove, IL 60516</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Payment</span>
+          <span class="contact-value">Cash Only</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Booking</span>
+          <span class="contact-value">Call ahead recommended</span>
+        </div>
+        <a href="https://maps.google.com/?q=6228+Main+St+A+Downers+Grove+IL+60516" target="_blank" rel="noopener" class="btn-outline" style="margin-top:8px; display:inline-block;">Get Directions →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-inner">
+    <h2>Request an Appointment</h2>
+    <p>Fill out the form below and we'll get back to you to confirm. Or just give us a call — we're happy to help.</p>
+    <form
+      class="booking-form"
+      action="https://formspree.io/f/YOUR_FORM_ID"
+      method="POST"
+    >
+      <div class="form-row">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="John Smith" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="(630) 555-0000" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="service">Service</label>
+          <select id="service" name="service" required>
+            <option value="" disabled selected>Select a service</option>
+            <option value="Haircut">Men's Haircut</option>
+            <option value="Beard Trim">Beard Trim</option>
+            <option value="Shave">Men's Shave</option>
+            <option value="Head Shave">Head Shave</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="preferred-day">Preferred Day</label>
+          <select id="preferred-day" name="preferred_day" required>
+            <option value="" disabled selected>Select a day</option>
+            <option value="Wednesday">Wednesday</option>
+            <option value="Thursday">Thursday</option>
+            <option value="Friday">Friday</option>
+            <option value="Saturday">Saturday</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="message">Any Notes (optional)</label>
+        <textarea id="message" name="message" rows="3" placeholder="Anything we should know..."></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Send Request</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Tony's Barber Shop</div>
+  <p class="footer-text">6228 Main St A, Downers Grove, IL 60516 &nbsp;·&nbsp; (630) 968-6919 &nbsp;·&nbsp; Wed–Sat</p>
+  <p class="footer-text" style="margin-top:8px; opacity:0.5;">© 2025 Tony's Barber Shop. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
